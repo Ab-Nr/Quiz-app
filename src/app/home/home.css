@@ -1,0 +1,19 @@
+.container { 
+    display: flex; 
+    height: 100vh; 
+    justify-content: center; 
+    align-items: center; 
+    flex-direction: column;
+}
+.btn { 
+    padding: 1rem;
+    border: 1px solid #8da; 
+    margin: 0.5rem; 
+    text-decoration:none; 
+    background: aliceblue; 
+}
+.btn:hover { 
+    box-shadow: 0 0.4rem 1.4rem 0 rgb(18, 156, 202); 
+    cursor: pointer; }
+
+#home h1 { margin-bottom: 2rem; }

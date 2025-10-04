@@ -1,0 +1,10 @@
+<!-- src/app/highscores/highscores.component.html -->
+<div class="container">
+  <div id="highScores" class="flex-center flex flex-column">
+    <h1 id="finalScore">High Scores</h1>
+    <ul id="highScoresList">
+      <li *ngFor="let score of highScores" class="high-score">{{ score.name }} - {{ score.score }}</li>
+    </ul>
+    <a class="btn" routerLink="/">Go Home</a>
+  </div>
+</div>

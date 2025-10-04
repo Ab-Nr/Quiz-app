@@ -1,0 +1,14 @@
+<!-- src/app/end/end.component.html -->
+<div class="container">
+  <div id="end" class="flex-center flex-column">
+    <h1 id="finalscore">Final Score: {{ mostRecentScore }}</h1>
+
+    <form (ngSubmit)="saveHighScore()">
+      <input type="text" [(ngModel)]="username" name="username" placeholder="username" required />
+      <button type="submit" class="btn" [disabled]="!username">Save</button>
+    </form>
+
+    <a class="btn" routerLink="/game">Play Again</a>
+    <a class="btn" routerLink="/">Go Home</a>
+  </div>
+</div>

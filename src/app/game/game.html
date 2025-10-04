@@ -1,0 +1,38 @@
+<div class="container">
+  <!-- loader -->
+  <div *ngIf="loading" id="loader" class="flex-center"></div>
+
+  <!-- main game area -->
+  <div *ngIf="!loading && currentQuestion" id="game" class="justify-center flex-column">
+    <div id="hud">
+      <div id="hud-item">
+        <p id="progressText" class="hud-prefix">
+          Question {{ questionCounter }}/{{ MAX_QUESTIONS }}
+        </p>
+        <div id="progressBar">
+          <div id="progressBarFull" [style.width.%]="progressPercent"></div>
+        </div>
+      </div>
+
+      <div id="hud-item">
+        <p class="hud-prefix">Score</p>
+        <h1 class="hud-main-text">{{ quizService.getScoreValue() }}</h1>
+      </div>
+    </div>
+
+    <h2 [innerHTML]="currentQuestion.question"></h2>
+
+    <div
+      *ngFor="let choice of currentChoices; let i = index"
+      class="choice-container"
+      [ngClass]="{
+        correct: selectedIndex === i && lastWasCorrect,
+        incorrect: selectedIndex === i && !lastWasCorrect
+      }"
+      (click)="selectChoice(i)"
+    >
+      <p class="choice-prefix">{{ 'ABCD'.charAt(i) }}</p>
+      <p class="choice-text" [innerHTML]="choice"></p>
+    </div>
+  </div>
+</div>
